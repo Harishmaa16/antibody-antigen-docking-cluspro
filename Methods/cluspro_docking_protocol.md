@@ -2,47 +2,62 @@
 
 ## 1. Objective
 
-To evaluate whether ClusPro can reproduce the experimentally observed binding orientation of the D1.3 antibody Fv fragment and hen egg-white lysozyme (HEWL), using PDB 1VFB as the reference complex.
+To perform antibody–antigen protein docking between the D1.3 monoclonal antibody Fv fragment and hen egg-white lysozyme (HEWL), using ClusPro, and compare the predicted docking poses with the experimentally determined native complex (PDB: 1VFB).
 
 ## 2. Docking Software
 
-ClusPro protein–protein docking server.
-
-Website: https://cluspro.org/
+- **Server:** ClusPro Protein–Protein Docking
+- **Website:** https://cluspro.org/
+- **Docking approach:** Rigid-body protein–protein docking
+- **Selected option:** Antibody mode
 
 ## 3. Input Structures
 
-| Component | Input file | Chains |
-|---|---|---|
-| Receptor | D13_antibody_ClusPro.pdb | A and B |
-| Ligand | HEWL_antigen_ClusPro.pdb | C |
+The protein structures were extracted from the native complex (PDB ID: 1VFB) and prepared separately using PyMOL.
 
-## 4. Docking Configuration
+| Component | Protein | Chain IDs | Input file |
+|---|---|---|---|
+| Receptor | D1.3 antibody Fv fragment | A, B | `D13_antibody_ClusPro_clean.pdb` |
+| Ligand | Hen egg-white lysozyme (HEWL) | C | `HEWL_antigen_ClusPro_clean.pdb` |
 
-- Docking type: Antibody–antigen docking
-- Docking mode: Antibody Mode
-- Receptor: D1.3 antibody Fv fragment
-- Ligand: Hen egg-white lysozyme
+## 4. Docking Procedure
 
-## 5. Experimental Reference
+1. Accessed the ClusPro web server.
+2. Uploaded the prepared D1.3 antibody structure as the receptor.
+3. Uploaded the HEWL structure as the ligand.
+4. Specified receptor chains A and B.
+5. Specified ligand chain C.
+6. Enabled **Use antibody mode** under Advanced Options.
+7. Submitted the docking job for computational processing.
 
-The original PDB 1VFB complex will be retained as the reference for evaluating predicted docking poses.
+## 5. Job Submission Details
 
-## 6. Evaluation Parameters
+| Parameter | Details |
+|---|---|
+| Job ID | 1490876 |
+| Job name | D13 HEWL Corrected R |
+| Submission date | 26 December 2026 |
+| Initial status | In queue on supercomputer |
 
-The docking results will be examined using:
+## 6. Expected Result Analysis
 
-- Cluster population and ranking.
-- ClusPro docking scores.
-- Structural alignment with the native complex.
-- Interface residue identification.
-- Interface contact comparison.
-- Hydrogen-bond and salt-bridge analysis, where appropriate.
+After completion, the following parameters will be examined:
 
-## 7. Limitations
+- Cluster rankings and cluster populations.
+- Representative docking poses.
+- Predicted antibody–antigen interaction interfaces.
+- Interface residue comparison with native PDB 1VFB.
+- Structural superposition and RMSD analysis.
 
-ClusPro performs rigid-body protein–protein docking. Protein flexibility and conformational changes may not be fully represented.
+## 7. Important Methodological Considerations
 
-Docking scores are not direct measurements of binding affinity or experimental binding strength.
+- The docking inputs were extracted from the experimentally determined bound complex (PDB: 1VFB). Therefore, this experiment represents a bound-structure redocking benchmark rather than independent docking using unbound structures.
+- ClusPro performs rigid-body docking; conformational changes and antibody CDR flexibility may not be fully represented.
+- Docking scores and cluster rankings should not be interpreted directly as experimental binding affinities.
+- The final interpretation will depend on structural comparison and interface analysis, not cluster ranking alone.
 
-The use of structures extracted from the native complex means this experiment evaluates redocking rather than independent prediction from unbound structures.
+## 8. References
+
+Kozakov, D., et al. (2017). The ClusPro web server for protein–protein docking. *Nature Protocols*, 12, 255–278.
+
+ClusPro Protein–Protein Docking Server: https://cluspro.org/
