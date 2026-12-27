@@ -1,31 +1,44 @@
 # Sequence Analysis
 
-This folder contains the FASTA sequences extracted from the native 1VFB structure and the representative ClusPro Cluster 0 docking model.
+This folder contains the FASTA sequences of the HEWL antigen extracted from the native experimental structure (PDB: 1VFB) and the representative ClusPro Cluster 0 docking model.
+
+## Purpose
+
+The purpose of this analysis was to verify whether the antigen sequence in the selected docking model was identical to the antigen sequence in the original experimental structure.
+
+This check was performed before interpreting the structural superposition and comparing the predicted and native antibody–antigen complexes.
 
 ## Files
 
 | File | Description |
 |---|---|
-| `native_1VFB_chainC.fasta` | Native HEWL antigen sequence extracted from chain C of PDB 1VFB |
-| `cluster0_antigen.fasta` | HEWL antigen sequence extracted from chain C of the ClusPro Cluster 0 model |
+| `native_1VFB_chainC.fasta` | HEWL antigen sequence obtained from chain C of the native 1VFB structure. |
+| `cluster0_antigen.fasta` | HEWL antigen sequence obtained from chain C of the representative ClusPro Cluster 0 model. |
 
-## Sequence Comparison
+## Sequence Comparison Procedure
 
-The two FASTA sequences were examined and compared using a terminal-based sequence alignment/comparison workflow.
+1. The antigen chain C sequence was obtained from the native 1VFB structure and saved in FASTA format.
+2. The antigen chain C sequence from the representative Cluster 0 docking model was also obtained and saved in FASTA format.
+3. Both FASTA files were displayed in the terminal using the `cat` command.
+4. The sequence characters were compared after disregarding the FASTA header lines and line wrapping.
 
-**Observation:**
-- Both sequences contain 129 amino acids.
-- The sequences were found to be identical.
-- The residue numbering was consistent between the native and predicted antigen structures.
+## Observations
 
-## Purpose
-
-This comparison was performed to check whether the antigen sequence in the docking model corresponded to the native HEWL antigen sequence.
-
-The identical sequences support the use of the native antigen as a reference for the subsequent structural alignment and comparison.
+- Native antigen sequence length: 129 amino acids.
+- Cluster 0 antigen sequence length: 129 amino acids.
+- Both sequences were found to be identical.
+- The amino acid sequence and residue numbering were consistent between the native and predicted antigen structures.
 
 ## Interpretation
 
-Sequence identity confirms that the antigen sequence was retained in the representative docking model. However, sequence identity alone does not establish that the predicted antibody–antigen binding orientation is correct.
+The identical sequences indicate that the antigen sequence was retained in the representative Cluster 0 docking model.
 
-The structural comparison is documented separately in the Results folder.
+This establishes that the native antigen chain and the predicted antigen chain have the same primary sequence, supporting their comparison as corresponding structures during the subsequent structural alignment.
+
+However, sequence identity alone does not establish structural equivalence or confirm that the predicted antibody–antigen binding orientation is correct.
+
+The structural alignment, RMSD measurements and interface comparison are documented separately under the `Results/` folder.
+
+## Scope of This Analysis
+
+This was an exact sequence comparison, not a multiple-sequence alignment or an independent homology analysis. No sequence-based prediction of binding affinity or biological activity was performed.
