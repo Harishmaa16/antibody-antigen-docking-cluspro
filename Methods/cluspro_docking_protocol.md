@@ -193,7 +193,7 @@ The overlay was used to visually examine the difference between the native and p
 
 The comparison demonstrated close alignment of the antigen structures and a substantial difference in antibody positioning.
 
-The corresponding overlay image is intended to be included in the `Figures/` folder.
+The corresponding overlay image is included in the `Figures/` folder.
 
 ## 11. Practical Outcome
 
