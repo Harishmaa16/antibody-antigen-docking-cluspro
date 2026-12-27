@@ -1,26 +1,42 @@
-## Workshop Background and Learning Experience
+# Workshop Certificate
 
-This independent practical implementation was initiated following participation in a one-day hands-on workshop titled **"Vaccine Designing by Using Immunoinformatics."**
+## Workshop Details
 
-**Workshop details:**
-- **Organiser and Training Provider:** Amplikon Biosystems, Hyderabad
-- **Affiliation shown on certificate:** MSME Development & Facilitation Office
-- **Participant:** R. Harishmaa
-- **Instructor:** Khushal Wangdale
-- **Convener:** Nitya Mansi
+**Workshop Title:** Vaccine Designing by Using Immunoinformatics
 
-During the workshop, participants were introduced to computational tools including ClusPro and VectorBuilder.
+**Certificate Type:** Certificate of Participation (Hands-on Workshop)
 
-Following this introduction, I independently explored the ClusPro protein–protein docking workflow and implemented an antibody–antigen docking exercise involving the D1.3 antibody and hen egg-white lysozyme (HEWL).
+**Participant:** R. Harishmaa
 
-VectorBuilder was introduced during the workshop but was not used in this repository.
+**Organised and Delivered by:** Amplikon Biosystems, Hyderabad
 
-**Scope clarification:** This repository documents an independent learning and practical implementation exercise. It is not presented as novel research or as a complete vaccine-design pipeline.
+**Affiliation:** MSME Development & Facilitation Office
 
-The workshop participation certificate is provided in the `Certificates/` directory.
+**Instructor:** Khushal Wangdale
+
+**Convener:** Nitya Mansi
+
+## About the Workshop
+
+This one-day hands-on workshop introduced immunoinformatics approaches and computational tools used in vaccine-design-related studies.
+
+The tools introduced during the workshop included:
+
+- **ClusPro:** Protein–protein docking for exploring possible molecular interactions.
+- **VectorBuilder:** A platform introduced in the context of vector design.
+
+## Practical Implementation
+
+Following the workshop, I independently explored the application of ClusPro for antibody–antigen docking.
+
+This practical implementation involved preparing antibody and antigen structures, submitting a docking job through ClusPro, examining the predicted docking clusters, and visualising and analysing the resulting structures using PyMOL.
+
+VectorBuilder was introduced during the workshop but was not used in this practical implementation.
 
 ## Certificate
 
-The certificate of participation is available here:
-
 [View Workshop Participation Certificate](workshop_certificate.pdf)
+
+---
+
+*This repository documents an independent practical implementation of a computational skill introduced during the workshop. It is intended as a learning record and skills demonstration, not as original research or a complete vaccine-design study.*
