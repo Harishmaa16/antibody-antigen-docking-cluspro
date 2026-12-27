@@ -2,189 +2,191 @@
 
 ## Overview
 
-This repository documents a workshop-inspired practical implementation of antibody–antigen docking using **ClusPro** and structural visualisation and analysis using **PyMOL**.
+This repository documents an independent practical implementation of antibody–antigen protein docking using the ClusPro protein–protein docking server and PyMOL for structural preparation, visualisation and analysis.
 
-The practical work was carried out using the experimentally determined antibody–antigen complex **PDB: 1VFB**, containing the D1.3 monoclonal antibody Fv fragment and hen egg-white lysozyme (HEWL).
+The work was undertaken as a continuation of skills introduced during a hands-on workshop on **Vaccine Designing by Using Immunoinformatics**, organised and delivered by Amplikon Biosystems, Hyderabad.
 
-The purpose was to independently apply selected immunoinformatics and structural bioinformatics techniques introduced during a hands-on workshop, with particular emphasis on protein structure preparation, antibody-mode docking, interface inspection and structural comparison.
+The practical exercise focuses on the antibody–antigen complex represented by PDB structure **1VFB**, containing the D1.3 monoclonal antibody fragment and hen egg-white lysozyme (HEWL).
 
-This repository is a **practical learning and skills-demonstration record**, not a claim of novel research or a complete vaccine-design pipeline.
+The experimentally determined complex was used as a structural reference. Its antibody and antigen components were extracted, prepared separately and submitted to ClusPro for a redocking exercise. The resulting docking models were subsequently inspected and compared with the original structure using PyMOL.
+
+This repository demonstrates practical experience in protein structure handling, antibody–antigen docking, docking score interpretation and structural comparison.
+
+## Objectives
+
+- Understand the structural organisation of an antibody–antigen complex.
+- Identify and extract antibody and antigen chains from a PDB structure.
+- Prepare receptor and ligand structures for protein–protein docking.
+- Perform antibody–antigen redocking using ClusPro.
+- Examine docking clusters, cluster populations and weighted scores.
+- Visualise docking models and protein interfaces using PyMOL.
+- Compare the selected predicted complex with the original experimental structure.
+- Interpret structural similarities and differences without treating computational scores as experimental evidence.
 
 ## Workshop Background
 
-**Workshop:** Vaccine Designing by Using Immunoinformatics  
-**Organiser:** Amplikon Biosystems, Hyderabad  
-**Certificate:** Certificate of Participation in Hands-On Workshop  
-**Tools introduced:** ClusPro and VectorBuilder
+**Workshop:** Vaccine Designing by Using Immunoinformatics
 
-The workshop introduced tools used in immunoinformatics and vaccine-design workflows. Following the workshop, ClusPro was independently explored and applied for the docking exercise documented here.
+**Organiser:** Amplikon Biosystems, Hyderabad
+
+**Certificate:** Certificate of Participation in Hands-On Workshop
+
+The workshop introduced immunoinformatics-related resources and tools, including ClusPro and VectorBuilder.
+
+Following the workshop, ClusPro was independently explored to perform the practical docking and structural analysis documented in this repository.
 
 VectorBuilder was introduced during the workshop but was not used in this implementation.
 
-The participation certificate is available in the [`Certificates/`](Certificates/) folder.
+The participation certificate is available under [`Certificates/`](Certificates/).
 
-## Objective
+## Software and Resources
 
-The practical objectives were to:
-
-1. Understand the structural components of an antibody–antigen complex.
-2. Identify and extract the antibody and antigen chains from a PDB structure.
-3. Prepare protein structures for ClusPro docking.
-4. Perform antibody-mode docking using ClusPro.
-5. Inspect the representative docking model from Cluster 0.
-6. Identify native and predicted interface residues using PyMOL.
-7. Compare the native and predicted interfaces.
-8. Align the predicted complex with the native structure and assess antibody positioning.
-
-## Biological Structure Used
-
-| Parameter | Details |
+| Tool / Resource | Application |
 |---|---|
-| PDB ID | `1VFB` |
-| Antibody | D1.3 monoclonal antibody Fv fragment |
-| Antigen | Hen egg-white lysozyme (HEWL) |
-| Chain A | Antibody light chain |
-| Chain B | Antibody heavy chain |
-| Chain C | HEWL antigen |
-| Structure source | RCSB Protein Data Bank |
+| [RCSB Protein Data Bank](https://www.rcsb.org/) | Retrieval and inspection of the original protein structure |
+| [ClusPro](https://cluspro.org/) | Antibody–antigen protein–protein docking |
+| [PyMOL](https://pymol.org/) | Structure preparation, molecular visualisation and structural comparison |
+| FASTA format | Storage and comparison of protein sequences |
 
-**Structure reference:** [RCSB PDB — 1VFB](https://www.rcsb.org/structure/1VFB)
+**Visualisation software:** PyMOL 2.5.0
 
-The receptor and ligand were extracted from the same experimentally determined bound complex. Therefore, this exercise represents a redocking and structural-comparison workflow rather than independent prediction using unbound structures.
+## Structural Dataset
 
-## Software and Tools
+### Selected PDB Structure
 
-| Tool | Purpose |
-|---|---|
-| ClusPro | Antibody–antigen protein docking |
-| PyMOL 2.5.0 | Structure preparation, visualisation, interface selection and alignment |
-| RCSB PDB | Retrieval of the reference protein structure |
+**PDB ID:** `1VFB`
 
-## Workflow
+**Structure:** D1.3 antibody Fv fragment in complex with hen egg-white lysozyme (HEWL).
 
-### 1. Structure Retrieval and Inspection
+The original experimental complex contains three protein chains:
 
-The native antibody–antigen complex was obtained from RCSB PDB using accession `1VFB`.
+| Chain | Component | Role in docking |
+|---|---|---|
+| A | Antibody light chain | Receptor |
+| B | Antibody heavy chain | Receptor |
+| C | Hen egg-white lysozyme | Ligand / antigen |
 
-The three protein chains were inspected in PyMOL:
+The antibody chains (A and B) were combined as the receptor, while chain C was used as the antigen ligand.
 
-- Chain A — antibody light chain.
-- Chain B — antibody heavy chain.
-- Chain C — HEWL antigen.
+The original PDB structure is provided under [`Data/Original/`](Data/Original/).
+
+## Methodology
+
+### 1. Original Structure Inspection
+
+The experimentally determined 1VFB complex was retrieved from the RCSB Protein Data Bank and inspected using PyMOL.
+
+The antibody and antigen components were identified based on their chain assignments.
 
 ### 2. Structure Preparation
 
-The antibody chains (A and B) were selected as the receptor, while chain C was selected as the ligand.
+The antibody and antigen were extracted separately from the original complex.
 
-PyMOL selections:
+- Antibody receptor: chains A and B.
+- HEWL antigen: chain C.
+- Protein atoms were selected for preparation.
+- Separate receptor and ligand PDB files were generated.
+- Cleaned PDB files were prepared for ClusPro submission.
 
-```pymol
-select clean_antibody, 1VFB and polymer.protein and (chain A or chain B)
-select clean_antigen, 1VFB and polymer.protein and chain C
-```
+The prepared structures are available under [`Data/Prepared/`](Data/Prepared/).
 
-The extracted structures were saved and prepared as separate PDB files for docking.
+Detailed procedures are provided in [`Methods/structure_preparation.md`](Methods/structure_preparation.md).
 
-### 3. ClusPro Docking
+### 3. Antibody–Antigen Redocking
 
-The prepared antibody and antigen structures were submitted to ClusPro using **Antibody Mode**.
+The prepared receptor and ligand structures were submitted to ClusPro using Antibody Mode.
 
-- Completed docking job: `1490885`
-- Receptor: D1.3 antibody (chains A and B)
-- Ligand: HEWL antigen (chain C)
-- Total clusters: 30
+**Docking job details:**
 
-Cluster 0 was selected for further inspection.
-
-### 4. Structural Visualisation
-
-The representative Cluster 0 model was loaded into PyMOL.
-
-The antibody and antigen components were inspected separately and as a combined complex. The predicted interface was visualised using a 5 Å distance-based residue selection.
-
-### 5. Interface Comparison
-
-Native and predicted interface residues were identified using the same 5 Å cutoff.
-
-The residue sets were compared to identify shared antibody and antigen interface residues.
-
-### 6. Structural Alignment
-
-The predicted complex was aligned with the native 1VFB complex using antigen Cα atoms as the reference.
-
-The antibody chains were then compared by positional RMSD after antigen alignment to assess differences in antibody placement.
-
-## Figures
-
-The structural visualisations generated during the practical work are available in [`Figures/`](Figures/).
-
-| Figure | Description |
+| Parameter | Value |
 |---|---|
-| `1VFB_native_complex.png` | Native antibody–antigen complex |
-| `1VFB_native_interface.png` | Native complex interface |
-| `cluster0_docking_complex.png` | Predicted Cluster 0 docking complex |
-| `cluster0_docking_interface.png` | Predicted Cluster 0 interface |
-| `cluster0_native_overlay.png` | Native and predicted complex overlay |
+| Job name | `D13_HEWL_Redocking1` |
+| ClusPro job ID | `1490885` |
+| Receptor | D1.3 antibody |
+| Receptor chains | A and B |
+| Ligand | HEWL antigen |
+| Ligand chain | C |
+| Docking mode | Antibody Mode |
 
-## Key Observations
+The resulting docking clusters were examined using their populations and weighted scores.
 
-### ClusPro Cluster 0
+The docking protocol is described in [`Methods/cluspro_docking_protocol.md`](Methods/cluspro_docking_protocol.md).
 
-| Parameter | Result |
+### 4. Docking Cluster Selection
+
+A total of 30 docking clusters were reported.
+
+Cluster 0 was selected for further structural inspection because it had the highest cluster population.
+
+| Parameter | Cluster 0 |
 |---|---:|
 | Cluster population | 157 |
-| Centre weighted score | -340.2 |
-| Lowest-energy score | -371.9 |
+| Centre representative weighted score | −340.2 |
+| Lowest-energy representative score | −371.9 |
 
-Cluster 0 was selected because it had the highest population among the reported clusters.
+**Important score interpretation:** The centre representative and lowest-energy representative are different model selections. The selected structure `model.000.00.pdb` is the centre representative. The score −371.9 refers to the lowest-energy representative of the cluster, not the individual score of the selected centre model.
 
-These are computational docking scores and should not be interpreted as experimentally measured binding affinity or binding free energy.
+The original score report is provided under [`Results/Docking_Scores/`](Results/Docking_Scores/).
 
-### Interface Comparison
+### 5. Structural Visualisation and Interface Analysis
 
-| Component | Native interface | Predicted interface | Shared residues |
-|---|---:|---:|---:|
-| Antibody | 20 | 25 | 17 |
-| Antigen | 23 | 22 | 6 |
+The original experimental complex and the selected docking model were visualised using PyMOL.
 
-The predicted and native interfaces showed overlap in 17 antibody residues and 6 antigen residues under the selected 5 Å criterion.
+The analysis included:
+
+- Visualisation of the native antibody–antigen complex.
+- Visualisation of the selected docking complex.
+- Identification of interface residues using a 5 Å distance cutoff.
+- Comparison of antibody and antigen interface residues.
+- Structural superposition of the predicted and native complexes.
+- Cα-based RMSD analysis after alignment using antigen chain C.
+
+### 6. Sequence Comparison
+
+The antigen sequence extracted from the selected docking model was compared with the native 1VFB antigen chain C sequence.
+
+Both sequences were identical and contained 129 amino acids.
+
+The FASTA files and sequence analysis documentation are available under [`Data/Sequence_Analysis/`](Data/Sequence_Analysis/).
+
+## Results and Observations
+
+### Docking Results
+
+ClusPro generated multiple docking clusters. Cluster 0 had the largest population, with 157 members, and was selected for subsequent structural inspection.
+
+The centre representative model was downloaded for further analysis.
+
+### Interface Analysis
+
+The antibody and antigen interface residues were examined using a 5 Å distance cutoff.
+
+The comparison identified shared and differing interface residues between the original experimental complex and the selected predicted model.
+
+This provides a structural description of the predicted interaction interface, rather than experimental confirmation of binding.
 
 ### Structural Alignment
 
+The selected predicted complex was aligned with the native experimental complex using antigen chain C Cα atoms.
+
 | Comparison | Result |
 |---|---:|
+| Antigen Cα atoms used for alignment | 129 |
 | Antigen alignment RMSD | 0.774 Å |
-| Antigen Cα atoms used | 129 |
-| Antibody light-chain positional RMSD | 52.770 Å |
-| Antibody heavy-chain positional RMSD | 47.227 Å |
+| Antibody light-chain positional RMSD after antigen alignment | 52.770 Å |
+| Antibody heavy-chain positional RMSD after antigen alignment | 47.227 Å |
 
-After antigen alignment, the antibody chains showed substantial positional deviations from their native positions. This indicates that the selected predicted docking orientation did not closely reproduce the native antibody placement.
+The antigen structures showed close structural correspondence after alignment. However, the antibody chains showed substantial positional deviations relative to the native antibody orientation.
 
-The antibody RMSD values are positional comparisons after antigen alignment, not independently fitted antibody structural RMSDs.
+The antibody positional RMSD values were measured after antigen alignment and were not obtained from independent antibody-chain fitting.
 
-Detailed observations are available in [`Results/cluster0_observations.md`](Results/cluster0_observations.md).
+### Overall Interpretation
 
-## Limitations
+The analysis demonstrates that the selected docking model reproduces the antigen reference structure closely after alignment, but its antibody orientation differs substantially from the original experimental complex.
 
-- The receptor and ligand were extracted from the same bound structure, PDB `1VFB`.
-- The docking exercise is therefore a redocking implementation rather than independent docking from unbound structures.
-- A high cluster population does not experimentally validate a predicted binding pose.
-- ClusPro scoring values are computational scores, not direct binding-affinity measurements.
-- Interface comparisons depend on the chosen 5 Å distance cutoff.
-- Structural alignment and RMSD values depend on the selected reference atoms and alignment procedure.
-- No experimental binding validation was performed.
+Therefore, the selected model should be considered a computational docking prediction for structural inspection, not a validated reproduction of the native antibody–antigen binding pose.
 
-## Skills Demonstrated
-
-- Protein structure retrieval and inspection.
-- Antibody and antigen chain identification.
-- Protein structure extraction and preparation.
-- Antibody-mode protein–protein docking using ClusPro.
-- Molecular visualisation using PyMOL.
-- Protein–protein interface identification.
-- Interface residue comparison.
-- Structural alignment and RMSD interpretation.
-- Scientific documentation and reproducible workflow organisation.
+Detailed observations are documented in [`Results/cluster0_observations.md`](Results/cluster0_observations.md).
 
 ## Repository Structure
 
@@ -198,16 +200,22 @@ antibody-antigen-docking-cluspro/
 │   └── workshop_certificate.pdf
 │
 ├── Data/
+│   │
 │   ├── Original/
 │   │   ├── README.md
 │   │   └── 1VFB.pdb
 │   │
-│   └── Prepared/
+│   ├── Prepared/
+│   │   ├── README.md
+│   │   ├── D13_antibody.pdb
+│   │   ├── HEWL_antigen.pdb
+│   │   ├── D13_antibody_ClusPro_clean.pdb
+│   │   └── HEWL_antigen_ClusPro_clean.pdb
+│   │
+│   └── Sequence_Analysis/
 │       ├── README.md
-│       ├── D13_antibody.pdb
-│       ├── HEWL_antigen.pdb
-│       ├── D13_antibody_ClusPro_clean.pdb
-│       └── HEWL_antigen_ClusPro_clean.pdb
+│       ├── cluster0_antigen.fasta
+│       └── native_1VFB_chainC.fasta
 │
 ├── Figures/
 │   ├── README.md
@@ -217,27 +225,64 @@ antibody-antigen-docking-cluspro/
 │   ├── cluster0_docking_interface.png
 │   └── cluster0_native_overlay.png
 |
-│── Methods/
-│   ├── structure_preparation.md
-│   └── cluspro_docking_protocol.md
+├── Methods/
+│   ├── cluspro_docking_protocol.md
+│   └── structure_preparation.md
 │
-└── Results/
+├── Results/
+│   ├── README.md
+│   ├── cluster0_observations.md
+│   │
+│   ├── Docking_Model/
+│   │   ├── README.md
+│   │   └── model.000.00.pdb
+│   │
+│   ├── Docking_Scores/
+│   │   ├── README.md
+│   │   └── cluspro_scores.1490885.000.csv
+│   │
+│   └── PyMOL_Sessions/
+│       ├── README.md
+│       ├── 1VFB_native_inspection.pse
+│       ├── cluster0_docking_analysis.pse
+│       ├── cluster0_aligned_analysis.pse
+│       └── cluster0_native_overlay.pse
+│
+└── Workflow_Screenshots/
     ├── README.md
-    ├── cluster0_observations.md
-    └── Docking_Model/
-        ├── README.md
-        └── model.000.00.pdb
+    ├── 01_pdb_1vfb_entry_information.png
+    ├── 02_cluspro_submission_settings.png
+    ├── 03_cluspro_docking_models.png
+    └── 04_cluspro_cluster_scores.png
 ```
 
+Refer to the individual folder README files for descriptions of the corresponding data, methods, figures, results and visualisation sessions.
 
-## Learning Outcome
+## Limitations
 
-This practical implementation provided an opportunity to independently apply concepts introduced during an immunoinformatics workshop and gain experience with antibody–antigen docking, protein structure preparation, molecular visualisation, interface analysis and structural comparison.
+- This exercise is a computational redocking implementation using components extracted from an experimentally determined antibody–antigen complex.
+- The receptor and ligand were derived from the same bound experimental structure; therefore, this is not independent docking using separately determined unbound structures.
+- ClusPro cluster populations and weighted scores are computational ranking measures and should not be interpreted directly as experimental binding affinities.
+- The selected docking model showed substantial antibody positional deviation after antigen-based structural alignment.
+- No experimental binding assay or biological validation was performed.
+- The exercise demonstrates practical computational skills and should not be interpreted as a complete vaccine-design pipeline.
 
-The work helped develop familiarity with a computational docking workflow and the interpretation of its outputs, including the importance of distinguishing docking scores, interface overlap and structural alignment from experimental evidence of binding.
+## Learning Outcomes
 
-## References
+Through this implementation, practical experience was gained in:
 
-1. RCSB Protein Data Bank. [PDB entry 1VFB](https://www.rcsb.org/structure/1VFB).
-2. ClusPro Protein–Protein Docking Server. [Official website and help documentation](https://cluspro.org/help.php).
-3. Kozakov D. et al. The ClusPro web server for protein–protein docking. *Nature Protocols*. 2017. [Publication](https://pmc.ncbi.nlm.nih.gov/articles/PMC5540229/).
+- Retrieving and inspecting experimentally determined protein structures.
+- Identifying antibody and antigen chains.
+- Extracting and preparing protein structures in PDB format.
+- Performing antibody–antigen docking using ClusPro.
+- Interpreting docking clusters and weighted scores.
+- Visualising molecular structures and interaction interfaces using PyMOL.
+- Performing sequence comparison and structural alignment.
+- Interpreting RMSD values and limitations of computational docking predictions.
+
+## Acknowledgement
+
+I acknowledge Amplikon Biosystems, Hyderabad, for organising the hands-on workshop on Vaccine Designing by Using Immunoinformatics, which introduced relevant computational resources and tools.
+
+This repository represents my independent practical implementation and continued learning based on the concepts introduced during the workshop.
+
