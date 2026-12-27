@@ -47,7 +47,7 @@ Interface residues were selected using a **5 Å distance cutoff** with residue-l
 
 ### `cluster0_native_overlay.png`
 
-Structural overlay of the native 1VFB complex and the Cluster 0 docking model, if included in this folder.
+Structural overlay of the native 1VFB complex and the Cluster 0 docking model.
 
 The predicted complex was aligned with the native complex using the antigen Cα atoms as the structural reference.
 
