@@ -141,13 +141,20 @@ The analysis included:
 - Structural superposition of the predicted and native complexes.
 - Cα-based RMSD analysis after alignment using antigen chain C.
 
-### 6. Sequence Comparison
+### 6. Antigen Sequence Comparison
 
-The antigen sequence extracted from the selected docking model was compared with the native 1VFB antigen chain C sequence.
+The HEWL antigen sequence from chain C of the native 1VFB structure was compared with the corresponding sequence from the representative ClusPro Cluster 0 docking model.
 
-Both sequences were identical and contained 129 amino acids.
+Both sequences were obtained in FASTA format and examined to verify sequence consistency.
 
-The FASTA files and sequence analysis documentation are available under [`Data/Sequence_Analysis/`](Data/Sequence_Analysis/).
+**Observations:**
+- Native antigen sequence length: 129 amino acids.
+- Predicted antigen sequence length: 129 amino acids.
+- Both sequences were identical.
+
+This comparison confirmed that the antigen primary sequence was retained in the selected docking model, providing a consistent sequence reference for subsequent structural alignment and comparison.
+
+The FASTA files and sequence comparison procedure are documented under [`Data/Sequence_Analysis/`](Data/Sequence_Analysis/).
 
 ## Results and Observations
 
