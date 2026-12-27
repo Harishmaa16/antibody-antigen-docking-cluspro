@@ -1,76 +1,118 @@
-# Structure Preparation and Chain Extraction
+# Protein Structure Inspection and Preparation
 
-## 1. Reference Structure
+## 1. Overview
 
-The experimentally determined D1.3 antibody–hen egg-white lysozyme complex (PDB: 1VFB) was selected as the reference structure.
+Protein structure preparation was performed as the initial stage of the antibody–antigen docking practical.
 
-**Source:** [RCSB Protein Data Bank — 1VFB](https://www.rcsb.org/structure/1VFB)
+The experimentally determined protein complex, PDB ID **1VFB**, was used as the reference structure. The structure contains the D1.3 monoclonal antibody Fv fragment in complex with hen egg-white lysozyme (HEWL).
 
-## 2. Chain Identification
+PyMOL was used to inspect the structure, identify individual protein chains, extract the antibody and antigen components, and prepare the structures for subsequent ClusPro docking.
 
-The reference complex contains three protein chains:
+## 2. Software Used
 
-| Chain | Component |
+- **PyMOL 2.5.0** – Protein structure inspection, chain selection, extraction and visualisation.
+- **RCSB Protein Data Bank** – Source of the original experimental structure.
+
+## 3. Structure Retrieval and Inspection
+
+The original PDB structure was obtained from:
+
+https://www.rcsb.org/structure/1VFB
+
+The structure was loaded into PyMOL and inspected to identify its protein chains.
+
+### Chain Identification
+
+PyMOL command:
+
+```pymol
+get_chains 1VFB
+```
+
+Output:
+
+```text
+['A', 'B', 'C']
+```
+
+The chain assignments were identified as follows:
+
+| Chain | Protein component |
 |---|---|
 | A | D1.3 antibody light chain |
 | B | D1.3 antibody heavy chain |
-| C | Hen egg-white lysozyme (HEWL) antigen |
+| C | HEWL antigen |
 
-Chains A and B were treated together as the antibody Fv fragment, while chain C was treated as the antigen.
+## 4. Initial Structure Inspection
 
-## 3. Software
+The original structure was inspected to understand its composition and identify the antibody and antigen components.
 
-PyMOL was used for structural inspection, chain selection, extraction, and saving the separated structures.
+The observed atom and C-alpha counts were:
 
-## 4. Extraction Commands
+| Chain | Total atoms | C-alpha atoms |
+|---|---:|---:|
+| A | 1028 | 107 |
+| B | 1137 | 116 |
+| C | 1291 | 129 |
 
-The original PDB structure was loaded:
+These counts were used to understand the structure before extraction.
 
-```pymol
-load 1VFB.pdb, native_complex
-```
+## 5. Antibody and Antigen Extraction
 
-The antibody chains were extracted:
+The antibody consists of chains A and B, while the antigen corresponds to chain C.
 
-```pymol
-create D13_antibody, chain A or chain B
-```
+The following PyMOL selections were used:
 
-The antigen chain was extracted:
-
-```pymol
-create HEWL_antigen, chain C
-```
-
-The resulting structures were saved separately:
+### Antibody selection
 
 ```pymol
-save D13_antibody.pdb, D13_antibody
-save HEWL_antigen.pdb, HEWL_antigen
+select clean_antibody, 1VFB and polymer.protein and (chain A or chain B)
 ```
 
-## 5. Validation
+### Antigen selection
 
-The extracted structures were reloaded into PyMOL and checked for:
+```pymol
+select clean_antigen, 1VFB and polymer.protein and chain C
+```
 
-- Expected chain identities.
-- Non-zero atom counts.
-- Presence of alpha-carbon atoms.
-- Successful structural visualisation.
+### Extracted structure counts
 
-## 6. Output Files
+| Selection | Atom count |
+|---|---:|
+| Antibody | 2143 |
+| Antigen | 1265 |
 
-| File | Description |
-|---|---|
-| `D13_antibody.pdb` | Extracted antibody light and heavy chains |
-| `HEWL_antigen.pdb` | Extracted lysozyme antigen chain |
+The antibody and antigen were maintained as separate structures for docking preparation.
 
-Both files are stored in `Data/Prepared/`.
+## 6. Preparation of ClusPro Input Structures
 
-## 7. Preparation Status and Limitations
+The extracted structures were further prepared as cleaned PDB inputs for submission to ClusPro.
 
-These structures were extracted from the experimentally determined native complex. Chain extraction and visual inspection do not, by themselves, establish that all docking-input preparation requirements have been satisfied.
+The prepared files were:
 
-Further checks for missing atoms, alternate conformations, non-protein records, chain identifiers, and server-specific input requirements will be performed before docking.
+- `D13_antibody_ClusPro_clean.pdb`
+- `HEWL_antigen_ClusPro_clean.pdb`
 
-The original reference structure is retained unchanged in `Data/Original/`.
+The antibody was assigned as the receptor, and HEWL was assigned as the ligand.
+
+## 7. Purpose of Structure Preparation
+
+Structure preparation was necessary to:
+
+- Identify the correct protein components.
+- Separate the antibody and antigen.
+- Prepare individual receptor and ligand structures.
+- Provide appropriate protein structure inputs for ClusPro docking.
+- Preserve the original complex for subsequent structural comparison.
+
+## 8. Output
+
+The preparation stage produced separate antibody and antigen structures and their cleaned ClusPro input files.
+
+These structures were subsequently used for antibody–antigen docking.
+
+## 9. Important Note
+
+The receptor and antigen were extracted from the same experimentally determined bound complex, PDB 1VFB. This makes the practical a redocking-based implementation using a known complex as a structural reference.
+
+The original structure and prepared input structures are maintained separately in the repository under `Data/Original/` and `Data/Prepared/`.
