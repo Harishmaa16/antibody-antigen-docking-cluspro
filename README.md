@@ -124,7 +124,7 @@ The structural visualisations generated during the practical work are available 
 | `1VFB_native_interface.png` | Native complex interface |
 | `cluster0_docking_complex.png` | Predicted Cluster 0 docking complex |
 | `cluster0_docking_interface.png` | Predicted Cluster 0 interface |
-| `cluster0_native_overlay.png` | Native and predicted complex overlay, if included |
+| `cluster0_native_overlay.png` | Native and predicted complex overlay |
 
 ## Key Observations
 
