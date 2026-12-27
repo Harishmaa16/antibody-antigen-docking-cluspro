@@ -1,92 +1,66 @@
-# Figures — Antibody–Antigen Complex Visualisation
+# Figures — Antibody–Antigen Docking and Structural Visualisation
 
-## Figure 1: Native D1.3 Antibody–Lysozyme Complex (PDB: 1VFB)
+This folder contains structural visualisations generated using **PyMOL 2.5.0** during the practical implementation of antibody–antigen docking with ClusPro.
 
-This figure shows the experimentally determined structure of the D1.3 monoclonal antibody Fv fragment in complex with hen egg-white lysozyme (HEWL).
+The figures document the native antibody–antigen complex, the selected docking result (Cluster 0), the corresponding interface regions, and the structural comparison between the native and predicted complexes.
 
-The structure was retrieved from the [RCSB Protein Data Bank](https://www.rcsb.org/structure/1VFB) and visualised using **PyMOL**.
+## 1. Native Complex Visualisation
 
-### Chain Identification and Color Representation
+### `1VFB_native_complex.png`
 
-| Chain | Protein component | Color |
-|---|---|---|
-| A | Antibody light chain | Cyan |
-| B | Antibody heavy chain | Marine blue |
-| C | Hen egg-white lysozyme antigen | Salmon |
+Visualisation of the native antibody–antigen complex from PDB **1VFB**.
 
-### Visualisation Procedure
+- Chains A and B: D1.3 antibody light and heavy chains.
+- Chain C: Hen egg-white lysozyme (HEWL) antigen.
 
-The following PyMOL commands were used to display the protein chains in cartoon representation and assign individual colours.
+**Purpose:** To inspect the original experimentally determined antibody–antigen complex and identify its overall structural arrangement.
 
-```pymol
-load 1VFB.pdb, native_complex
+### `1VFB_native_interface.png`
 
-hide everything
-show cartoon, polymer.protein
+Visualisation of the native antibody–antigen interface.
 
-color cyan, chain A
-color marine, chain B
-color salmon, chain C
+The interface residues were identified using a distance cutoff of **5 Å**. The `byres` selection was used to display complete residues having atoms within the specified distance.
 
-bg_color white
-orient
-zoom
+**Purpose:** To examine the interaction region in the native complex and establish a reference for comparison with the docking result.
 
-png 1VFB_native_complex.png, 1800, 1400, ray=1
-```
+## 2. ClusPro Docking Result
 
-### Figure
+### `cluster0_docking_complex.png`
 
-![Native D1.3 antibody–lysozyme complex](1VFB_native_complex.png)
+Visualisation of the representative docking complex from **ClusPro Cluster 0**, obtained from completed docking job `1490885`.
 
-**Figure 1.** Cartoon representation of the native D1.3 antibody–lysozyme complex. The antibody light chain (A), heavy chain (B), and lysozyme antigen (C) are displayed in different colours.
+- Receptor: D1.3 antibody (chains A and B).
+- Ligand: HEWL antigen (chain C).
+- Docking mode: Antibody mode.
 
----
+**Purpose:** To inspect the spatial arrangement of the antibody and antigen in the selected docking model.
 
-## Figure 2: Native Antibody–Antigen Binding Interface (PDB: 1VFB)
+### `cluster0_docking_interface.png`
 
-The native protein–protein interface was examined using PyMOL by selecting antibody and antigen residues with at least one atom within 5 Å of the opposing protein.
+Visualisation of the interface region in the Cluster 0 docking model.
 
-### Interface Identification
+Interface residues were selected using a **5 Å distance cutoff** with residue-level selection.
 
-| Component | Chain(s) | Interface residues |
-|---|---|---:|
-| Antibody | A and B | 20 |
-| HEWL antigen | C | 23 |
+**Purpose:** To examine the predicted contact region between the antibody and antigen.
 
-### Visualisation Procedure
+## 3. Native and Predicted Structure Comparison
 
-```pymol
-select 1VFB_ab_interface, byres ((1VFB and polymer.protein and (chain A or chain B)) within 5.0 of (1VFB and polymer.protein and chain C))
+### `cluster0_native_overlay.png`
 
-select 1VFB_ag_interface, byres ((1VFB and polymer.protein and chain C) within 5.0 of (1VFB and polymer.protein and (chain A or chain B)))
+Structural overlay of the native 1VFB complex and the Cluster 0 docking model, if included in this folder.
 
-show sticks, 1VFB_ab_interface
-show sticks, 1VFB_ag_interface
+The predicted complex was aligned with the native complex using the antigen Cα atoms as the structural reference.
 
-color yellow, 1VFB_ab_interface
-color orange, 1VFB_ag_interface
+**Purpose:** To visually assess the positioning of the predicted antibody relative to the native antibody after antigen alignment.
 
-orient 1VFB
-png 1VFB_native_interface.png, 1800, 1400, ray=1
-```
+## Software
 
-### Figure
+- PyMOL 2.5.0 — molecular structure visualisation, selection, alignment and comparison.
+- ClusPro — protein–protein docking.
 
-![Native antibody–antigen interface](1VFB_native_interface.png)
+## Notes
 
-**Figure 2.** Residues at the native D1.3 antibody–HEWL interface, identified using a 5 Å inter-chain distance cutoff. Antibody interface residues are shown in yellow and antigen interface residues in orange.
-
-### Interpretation
-
-The identified interface residues provide a reference dataset for subsequent comparison with the predicted ClusPro docking poses.
-
-The 5 Å cutoff is an operational distance-based definition of the interface and does not establish the energetic contribution of individual residues.
-
-### Purpose
-
-This visualisation provides an initial structural overview of the experimentally determined antibody–antigen complex. It serves as the reference structure for subsequent protein preparation, docking, and structural comparison.
-
-**Software:** PyMOL  
-**Structure:** PDB 1VFB  
-**Structure source:** RCSB Protein Data Bank
+- These figures represent visual outputs from the practical implementation.
+- Cluster 0 was selected for the documented structural inspection.
+- The 5 Å interface cutoff is a distance-based selection criterion used for visual analysis; it does not independently establish binding affinity.
+- Structural visualisation and comparison should be interpreted alongside the observations documented in the `Results/` folder.
