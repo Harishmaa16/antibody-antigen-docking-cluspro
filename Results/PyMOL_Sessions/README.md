@@ -1,42 +1,71 @@
 # PyMOL Analysis Sessions
 
-This folder contains the saved PyMOL session used for structural visualisation and analysis of the antibody–antigen docking result.
+This folder contains saved PyMOL session files generated during the practical implementation of antibody–antigen docking and structural comparison using PDB entry `1VFB` and the ClusPro Cluster 0 docking model.
 
-## Session File
+The sessions preserve different stages of molecular structure inspection, docking analysis, structural alignment and visual comparison.
 
-### `cluster0_docking_analysis.pse`
+## Session Files
 
-This PyMOL session preserves the working environment used to inspect the representative ClusPro Cluster 0 docking model.
+### 1. `1VFB_native_inspection.pse`
 
-The analysis included:
+Saved session for inspecting the native antibody–antigen complex (PDB: 1VFB).
 
-- Loading the ClusPro Cluster 0 representative docking model.
-- Separating the antibody receptor and HEWL antigen components.
-- Creating the combined docking complex.
-- Visualising the predicted antibody–antigen interface.
-- Selecting interface residues using a 5 Å distance cutoff.
-- Aligning the predicted complex with the native 1VFB structure using antigen Cα atoms.
-- Comparing the predicted and native antibody positions after antigen alignment.
+**Purpose:**
+- Inspect the native antibody–antigen structure.
+- Examine the antibody light chain, heavy chain and HEWL antigen.
+- Explore the native complex and its interface.
+
+### 2. `cluster0_docking_analysis.pse`
+
+Saved session for analysing the representative ClusPro Cluster 0 docking model.
+
+**Purpose:**
+- Inspect the predicted antibody–antigen complex.
+- Visualise the antibody receptor and HEWL antigen.
+- Examine the predicted docking interface.
+- Support interface residue analysis.
+
+### 3. `cluster0_aligned_analysis.pse`
+
+Saved session associated with the structural alignment and comparison of the Cluster 0 model with the native 1VFB structure.
+
+**Purpose:**
+- Preserve the aligned structural models.
+- Support inspection of antigen-based structural alignment.
+- Examine antibody positioning relative to the native reference.
+
+### 4. `cluster0_native_overlay.pse`
+
+Saved session for visualising the native and predicted antibody–antigen complexes together.
+
+**Purpose:**
+- Compare the native and predicted complex arrangements.
+- Visually inspect antigen overlap after structural alignment.
+- Examine differences in antibody positioning.
 
 ## Software
 
 - PyMOL 2.5.0
 
-## How to Open the Session
+## How to Open a Session
 
 1. Open PyMOL.
 2. Select **File → Open**.
-3. Navigate to `cluster0_docking_analysis.pse`.
-4. Open the file to restore the saved molecular visualisation session.
+3. Navigate to the required `.pse` file.
+4. Open it to restore the saved visualisation session.
 
 Alternatively, use the PyMOL command:
 
 ```pymol
-load cluster0_docking_analysis.pse
+load cluster0_native_overlay.pse
 ```
 
-## Purpose
+Replace the filename with the session you want to open.
 
-The session file is included to preserve the structural analysis environment and allow the visualisation to be revisited without repeating the entire setup process.
+## Importance of Session Files
 
-**Note:** A PyMOL session file preserves the visualisation state and associated objects. It is provided as a supplementary analysis file alongside the representative docking PDB structure and the documented results.
+PyMOL session files preserve the saved molecular visualisation environment, including the loaded objects, selections, display settings and other session information.
+
+They are included to make the structural inspection and visual analysis easier to revisit without repeating the complete setup process.
+
+**Note:** The session files are supplementary analysis records. The representative ClusPro docking structure is provided separately as `model.000.00.pdb`.
