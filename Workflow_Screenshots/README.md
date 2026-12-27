@@ -6,7 +6,7 @@ The screenshots provide visual documentation of the software settings and workfl
 
 ## 1. ClusPro Docking Submission Settings
 
-**File:** `01_cluspro_submission_settings.webp`
+**File:** `01_cluspro_submission_settings.png`
 
 This screenshot documents the ClusPro submission settings used for the redocking exercise.
 
